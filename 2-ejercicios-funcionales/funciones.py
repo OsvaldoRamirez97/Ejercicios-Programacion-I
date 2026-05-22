@@ -35,10 +35,33 @@ Ejercicio 3-5: Realizar un programa en donde se puedan utilizar los prototipos d
      Restar1(int, int)->int: 
      Restar2()->int: 
      Restar3(int, int): 
-     Restar4(): 
-
-    CONSULTAR!    
+     Restar4():  
 """
+def restar1(numero1: int, numero2: int) -> int:
+    resultado = numero1 - numero2
+    return resultado
+
+
+def restar2() -> int:
+    numero1 = int(input("Ingrese el primer numero: "))
+    numero2 = int(input("Ingrese el segundo numero: "))
+
+    resultado = numero1 - numero2
+    return resultado
+
+
+def restar3(numero1: int, numero2: int):
+    resultado = numero1 - numero2
+    print(f"El resultado es: {resultado}")
+
+
+def restar4():
+    numero1 = int(input("Ingrese el primer numero: "))
+    numero2 = int(input("Ingrese el segundo numero: "))
+
+    resultado = numero1 - numero2
+
+    print(f"El resultado es: {resultado}")
 
 
 

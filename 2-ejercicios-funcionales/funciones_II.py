@@ -53,16 +53,42 @@ def verificarSiEsPrimo(numero: int) -> bool:
             esPrimo = False
     return esPrimo
 
-print(verificarSiEsPrimo(13))
-
-#8. Crear una función que (utilizando la función del punto 11 de la guía de For), muestre todos los números primos comprendidos entre entre la unidad y un número ingresado como parámetro. La función retorna la cantidad de números primos encontrados. 
-
-#9. Crear una función que imprima la tabla de multiplicar de un número recibido como parámetro. La función debe aceptar parámetros opcionales (inicio y fin) para definir el rango de multiplicación. Por defecto es del 1 al 10. 
+#8. Crear una función que (utilizando la función del punto 11 de la guía de For), muestre todos los números primos comprendidos 
+# entre entre la unidad y un número ingresado como parámetro. La función retorna la cantidad de números primos encontrados. 
+def es_primo(limite: int) -> list: 
+    lista_de_primos = []
+    for i in range(1, limite):
+        if verificarSiEsPrimo(i):
+            print(i)
+            lista_de_primos.append(i)
+        
+    return len(lista_de_primos)
+ 
+#9. Crear una función que imprima la tabla de multiplicar de un número recibido como parámetro. La función debe aceptar 
+# parámetros opcionales (inicio y fin) para definir el rango de multiplicación. Por defecto es del 1 al 10. 
+def imprimir_tabla(numero: int, inicio: int = 1, fin: int = 11 ):
+    for i in range(inicio, fin):
+        print(f'{numero} x {i} = {numero * i}')
 
 #10. Crear una función que le solicite al usuario el ingreso de un número entero y lo retorne.
+def pedir_numero_entero() -> int:
+    numero_entero = int(input('Ingrese un numero entero: '))
+    return numero_entero
 
 #11. Crear una función que le solicite al usuario el ingreso de un número flotante y lo retorne.
+def pedir_numero_flotante() -> float:
+    numero_con_coma = float(input('Ingrese un numero con coma: '))
+    return numero_con_coma
 
 #12. Crear una función que le solicite al usuario el ingreso de una cadena y la retorne. 
+def pedir_texto() -> str:
+    texto = input('Ingrese un texto: ')
+    return texto
 
-#13. Especializar las funciones del punto 10, 11, 12 para hacerlas reutilizables. Agregar validaciones. 
+#13. Especializar las funciones del punto 10, 11, 12 para hacerlas reutilizables. Agregar validaciones
+def ingrese_dato() -> any:
+    dato = input('Ingrese un dato: ')
+    while dato == '':
+        dato = input('No se puede ingresar un dato vacio, reintente: ')
+    
+    return dato
