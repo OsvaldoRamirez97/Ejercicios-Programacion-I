@@ -42,11 +42,33 @@ def verificar_numero(lista: list, numero: int) -> bool:
 
 #Ejercicio 5: Dadas las siguientes listas: Desarrollar una función que reciba por parámetro la lista de edades, busque a las personas de menor edad (puede ser más de una) y las retorne.  El programa principal deberá mostrar nombre y edad de los menores. 
 
-nombres=["Ana","Luis","Juan","Sol","Roberto","Sonia","Ulises","Sofia","Maria","Ped ro","Antonio", "Eugenia", "Soledad", "Mario", "Mariela"] 
-edades = [23,45,34,23,46,23,45,67,37,68,25,55,45,27,43]
+lista_nombres=["Ana","Luis","Juan","Sol","Roberto","Sonia","Ulises","Sofia","Maria","Pedro","Antonio", "Eugenia", "Soledad", "Mario", "Mariela"] 
+lista_edades = [23,45,34,23,46,23,45,67,37,68,25,55,45,27,43]
 
-def buscar_mas_joven(nombres: list, edades: list) -> list:
-    resultado = []
-    for i in range(1, len(edades)):
-        if edades[i] < edades[0]:
-            
+def imprimirLista(lista: list, edad: int, titulo:str) -> None:
+    
+    print(titulo)
+    
+    for i in range(len(lista)):
+        print(f'{lista[i]} tiene {edad} años')
+
+def buscar_mas_bajo( numeros: list) -> int:
+    mas_bajo = numeros[0]
+    for i in range(1, len(numeros)):
+        if numeros[i] < mas_bajo:
+            mas_bajo = numeros[i]
+
+    return mas_bajo
+
+def buscar_nombres_por_edad(numero:int, lista_numeros:list, lista_de_nombres:list) -> list:
+    nombres_encontrados = []
+    for i in range(len(lista_numeros)):
+        if lista_numeros[i] == numero: 
+            nombres_encontrados.append(lista_de_nombres[i])
+
+    return nombres_encontrados
+
+edad = buscar_mas_bajo(lista_edades)
+nombres_mas_jovenes = buscar_nombres_por_edad(edad, lista_edades, lista_nombres)
+
+imprimirLista(nombres_mas_jovenes, edad, 'La lista de menores es: ')
